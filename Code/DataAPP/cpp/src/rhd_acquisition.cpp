@@ -177,8 +177,11 @@ std::string RhdAcquisition::connect(const std::string& bitfile, double sampleRat
     std::vector<unsigned int> commandList;
     int commandSequenceLength;
 
-    // AuxCmd1: 1 kHz sine wave for impedance testing
-    commandSequenceLength = registers.createCommandListZcheckDac(commandList, 1000.0, 128.0);
+    // Impedance testing is disabled; keep its DAC at baseline at every sample rate.
+    commandSequenceLength = registers.createCommandListZcheckDac(commandList, 0.0, 0.0);
+    if (commandSequenceLength <= 0 ||
+        static_cast<size_t>(commandSequenceLength) != commandList.size())
+        throw std::runtime_error("Could not create the impedance DAC baseline command list.");
     controller->uploadCommandList(commandList, RHXController::AuxCmd1, 0);
     controller->selectAuxCommandLength(RHXController::AuxCmd1, 0, commandSequenceLength - 1);
     controller->selectAuxCommandBankAllPorts(RHXController::AuxCmd1, 0);

@@ -1,19 +1,35 @@
-Start testing: Nov 03 13:20 Eastern Standard Time
+Start testing: Nov 12 15:44 Eastern Standard Time
 ----------------------------------------------------------
-1/1 Testing: led_patterns
-1/1 Test: led_patterns
+1/2 Testing: led_patterns
+1/2 Test: led_patterns
 Command: "C:/Users/olivi/Documents/Universite Laval/Maitrise/Projet/UHDEMG/Code/DataAPP/cpp/build/led-tests/Release/led_pattern_test.exe"
 Directory: C:/Users/olivi/Documents/Universite Laval/Maitrise/Projet/UHDEMG/Code/DataAPP/cpp/build/led-tests
-"led_patterns" start time: Nov 03 13:20 Eastern Standard Time
+"led_patterns" start time: Nov 12 15:44 Eastern Standard Time
 Output:
 ----------------------------------------------------------
 All 256 combinations, blink frequencies, duty cycles and boundaries passed.
 <end of output>
-Test time =   0.50 sec
+Test time =   0.52 sec
 ----------------------------------------------------------
 Test Passed.
-"led_patterns" end time: Nov 03 13:20 Eastern Standard Time
+"led_patterns" end time: Nov 12 15:44 Eastern Standard Time
 "led_patterns" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Nov 03 13:20 Eastern Standard Time
+2/2 Testing: zcheck_baseline
+2/2 Test: zcheck_baseline
+Command: "C:/Users/olivi/Documents/Universite Laval/Maitrise/Projet/UHDEMG/Code/DataAPP/cpp/build/led-tests/Release/zcheck_baseline_test.exe"
+Directory: C:/Users/olivi/Documents/Universite Laval/Maitrise/Projet/UHDEMG/Code/DataAPP/cpp/build/led-tests
+"zcheck_baseline" start time: Nov 12 15:44 Eastern Standard Time
+Output:
+----------------------------------------------------------
+Baseline commands valid at all supported sampling rates.
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"zcheck_baseline" end time: Nov 12 15:44 Eastern Standard Time
+"zcheck_baseline" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 12 15:44 Eastern Standard Time

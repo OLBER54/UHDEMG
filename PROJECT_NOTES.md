@@ -1,6 +1,6 @@
 # UHDEMG project notes
 
-Last updated: 2026-11-03 (America/Toronto).
+Last updated: 2026-11-25 (America/Toronto).
 
 This is a concise project handoff, not a complete conversation log. Verify current
 source before modifying it. Follow `AGENTS.md` for working rules.
@@ -49,7 +49,11 @@ implemented. The offline algorithms' required file format is still unknown.
   immediate duplicate increment of the same selection. Failed saves restore memory.
 - `dataAcq.py`: common acquisition interface; parameters, port assignments,
   connection/status, preparation delay, start/stop, console, recording buffers.
-- `demo.py`: currently inherits DataAcqPage unchanged. Future Demo views are not built.
+- `demo.py`: inherits DataAcqPage with a live raw EMG graph for a selected configured
+  port and one selected channel. Channel choices are 1–32 or 1–64 according to
+  configured patch count (1–32 first patch, 33–64 second). Shows patch label,
+  amplitude in microvolts, a rolling two-second window and selectable voltage range.
+  Start acquisition from Demo to feed this graph.
 - `fpga.py`: real native-module adapter and simulated FPGA fallback. Simulation is
   selected if the native module cannot load, NOT simply if hardware is unplugged.
 - `instructions.py`: read-only scrollable viewer of `instructions.txt`; reloads each
@@ -81,8 +85,9 @@ Menus: Info, Demo, Data, Logs, Instructions. Default window is 1280x700.
   times in seconds. Native acquisition rounds sample counts up to whole data blocks.
 - Recording is retained in memory only. Starting another recording replaces that
   page's previous recording; closing the app loses it.
-- The graph has MVC-labelled axes but `on_new_data()` is still a TODO. There is no
-  actual live signal plotting, MVC calibration/conversion, heatmap or data export.
+- The Data page graph remains an MVC placeholder. Demo now plots raw microvolt
+  samples without added filtering. Display-only min/max reduction preserves peaks;
+  the full recording arrays are unchanged. MVC, heatmap and export remain unimplemented.
 - Movement names remain placeholders; selected movement is logged at Start.
   The picture area remains a placeholder.
 
@@ -197,6 +202,35 @@ ctest --test-dir cpp/build/led-tests -C Release --output-on-failure
 ```
 
 ## Verification record and outstanding questions
+
+- November 25 follow-up: replaced Demo's stacked traces with one selected port/channel
+  trace at the user's request. Port/channel/scale remain changeable during collection.
+  Switching to a 32-channel port resets an out-of-range channel to 1. No acquisition
+  changes. Hidden-Tk simulated checks passed for sparse port offsets, channels 32/33/64,
+  selector reset, voltage scaling, unchanged source data, recording and disconnect.
+  Single-channel graph visually inspected; hardware not accessed.
+
+- November 25: user reauthorized a live selected-port raw graph in Demo. Implemented
+  using existing Matplotlib/Tkinter, following review of LibEMG visualization and
+  Open Ephys LFP Viewer documentation. Their data-handler/GUI integration adds no
+  benefit for this embedded display; neither dependency was added.
+  Hidden-Tk tests with SimulatedFpga passed: sparse port mapping, 32/64 traces,
+  switching ports, preserving source samples and brief peaks, completion, restart,
+  stop, disconnect and bounded display at 30 kHz. Generated graph visually inspected.
+  No FPGA operated; physical signal quality and hardware performance remain unverified.
+  Python-only change: restart app, no native rebuild. Display stays on final window
+  after recording; port and scale selectors remain usable while collecting.
+
+- November 12: fixed connection setup errors below 4000 Hz: AuxCmd1 now uses
+  the supported constant impedance-DAC baseline instead of an unused 1 kHz sine
+  wave. Impedance testing remains disabled. Command length is validated before
+  upload. Native Release rebuild succeeded; hardware-free baseline tests passed
+  for USB2/USB3 at all 17 supported rates, alongside existing LED tests.
+  Physical connection with this fix remains to be verified by the user.
+
+- November 12: the requested 64-channel-per-port live Demo graph was implemented
+  and software-tested, then reverted at the user's request. Demo is back to its
+  previous behavior. Revisit the design with the user before implementing it again.
 
 - User confirmed app opens and sampling-rate fix works on hardware (requested
   2000 Hz had previously become 30000 Hz).

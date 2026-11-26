@@ -4,3 +4,8 @@ enable_testing()
 add_executable(led_pattern_test led_pattern_test.cpp)
 target_compile_features(led_pattern_test PRIVATE cxx_std_14)
 add_test(NAME led_patterns COMMAND led_pattern_test)
+add_executable(zcheck_baseline_test zcheck_baseline_test.cpp
+    ../third_party/intan/rhxregisters.cpp)
+target_include_directories(zcheck_baseline_test PRIVATE ../third_party/intan)
+target_compile_features(zcheck_baseline_test PRIVATE cxx_std_14)
+add_test(NAME zcheck_baseline COMMAND zcheck_baseline_test)
