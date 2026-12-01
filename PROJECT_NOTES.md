@@ -1,9 +1,16 @@
 # UHDEMG project notes
 
-Last updated: 2026-11-25 (America/Toronto).
+Last updated: 2026-11-26 (America/Toronto).
 
 This is a concise project handoff, not a complete conversation log. Verify current
 source before modifying it. Follow `AGENTS.md` for working rules.
+
+## C++ rebuild direction
+
+The user will rebuild the app in C++ to work directly with the supplied C++
+code and gain experience implementing and testing it personally. The assistant
+supports documentation study and review. The app structure, build commands,
+and verification history below describe the existing Python/C++ app.
 
 ## Purpose and priorities
 

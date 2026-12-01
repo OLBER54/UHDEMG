@@ -34,7 +34,14 @@ treating the notes as proof of behavior.
 - Preserve the user's participant, patch, port assignment, and movement workflow.
 - Demo plans and temperature monitoring are not blanket authorization to implement.
 
-## Development reminders
+## C++ rebuild
+
+- The user writes the C++ app and runs its builds and tests. Support them by
+  explaining documentation, discussing their reasoning, and reviewing code or
+  output they share.
+- Assistant edits are limited to `AGENTS.md` and `PROJECT_NOTES.md`.
+
+## Development reminders for the existing Python app
 
 - Python/Tkinter interface; C++/pybind11 acquisition module under `Code/DataAPP/cpp`.
 - Use the app's `.venv/Scripts/python.exe` for checks. Python edits need an app restart,

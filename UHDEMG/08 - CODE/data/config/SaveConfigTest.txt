@@ -1,0 +1,6 @@
+forearm_circumference_mm=123
+forearm_length_mm=456
+gender=Yes
+sex=Male
+age=99
+neurological_disorders=Something, IDK

@@ -1,0 +1,10 @@
+^C:\USERS\OLIVI\DOCUMENTS\ULAVAL\PROJET\UHDEMG\08 - CODE\BUILD\CMAKEFILES\CAB56C20A239362425E0FD8AF7672EEF\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" "-SC:/Users/olivi/Documents/Ulaval/Projet/UHDEMG/08 - CODE" "-BC:/Users/olivi/Documents/Ulaval/Projet/UHDEMG/08 - CODE/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "C:/Users/olivi/Documents/Ulaval/Projet/UHDEMG/08 - CODE/build/UHDEMG.slnx"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
